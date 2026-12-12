@@ -1,12 +1,16 @@
 public class Book {
-    String title;
-    String author;
-    boolean available = true;
+    private String title;
+    private String author;
+    private boolean available = true;
 
     public Book(String title, String author){
         this.title = title;
         this.author = author;
     }
+
+    public String getTitle() { return title; }
+    public String getAuthor() { return author; }
+    public boolean isAvailable() { return available; }
 
     public void borrow(){
         if (available){
@@ -20,9 +24,9 @@ public class Book {
     public void giveBack(){
         if (!available){
             available = true;
-            System.out.println("Thank You for returning the book ");
+            System.out.println("Thank You for returning " + title);
         } else {
-            System.out.println("The book was never borrowed");
+            System.out.println("The book " + title + " was never borrowed");
         }
     }
 
