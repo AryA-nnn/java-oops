@@ -1,0 +1,34 @@
+public class BankAccount {
+    private String name ;
+    private double balance = 0;
+    public double amount;
+
+    public BankAccount(String name){
+        this.name = name;
+    }
+
+    public double getBalance() { return balance; }
+    public String getHolderName() { return name; }
+
+    public void deposit(double amount) {
+        if ( amount < 0 ){
+            System.out.println("Cannot Deposit " + amount + " the amount must be positive.");
+        } else {
+            System.out.println("Amount " + amount + " deposited successfully!");
+            balance += amount;
+        }
+    }
+
+    public void withdraw(double amount) {
+        if ( amount < 0 ){
+            System.out.println("Cannot Withdraw " + amount + " the amount should be positive.");
+        }
+        else if (amount > balance) {
+            System.out.println("Insufficient Balance you have " + balance + " but tried to withdraw " + amount);
+        }
+        else {
+            System.out.println("Amount " + amount + " withdrawn successfully!");
+            balance -= amount;
+        }        
+    }
+}
