@@ -18,6 +18,10 @@ public class BankAccount {
         }
     }
 
+    public void credit(double amount){
+        balance += amount;
+    }
+
     public void withdraw(double amount) {
         if ( amount <= 0 ){
             System.out.println("Cannot withdraw " + amount + ": the amount should be positive.");
