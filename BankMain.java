@@ -3,19 +3,21 @@ public class BankMain {
         BankAccount Aryan = new BankAccount("Aryan");
         BankAccount Arya = new BankAccount("Arya");
         SavingsAccount Ram = new SavingsAccount("Ram");
+        SavingsAccount Bheem = new SavingsAccount("Bheem");
         BankAccount[] accounts = { new BankAccount("A"), new SavingsAccount("B") };
 
         for (BankAccount a : accounts) {
             a.deposit(500);
             a.withdraw(450);
-            if (a instanceof SavingsAccount b) {
-                b.addInterest();
-            }
+            a.monthEnd();
             System.out.println("Balance : " + a.getBalance() + " in account " + a.getHolderName());
         }
         Ram.deposit(1000);
         Ram.addInterest();
-        Ram.getBalance();
+        System.out.println("Balance: " + Ram.getBalance());
+        Bheem.deposit(140);
+        Bheem.withdraw(140);
+        Aryan.credit(100000);
         Ram.withdraw(500);
         Ram.withdraw(450);
         Ram.withdraw(400);

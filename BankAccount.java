@@ -9,6 +9,10 @@ public class BankAccount {
     public double getBalance() { return balance; }
     public String getHolderName() { return name; }
 
+    public void monthEnd(){
+        // Regular accounts do nothing on month end
+    }
+
     public void deposit(double amount) {
         if ( amount <= 0 ){
             System.out.println("Cannot deposit " + amount + ": the amount must be positive.");
@@ -18,7 +22,7 @@ public class BankAccount {
         }
     }
 
-    public void credit(double amount){
+    protected void credit(double amount){
         balance += amount;
     }
 

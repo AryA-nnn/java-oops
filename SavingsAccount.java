@@ -1,6 +1,6 @@
 public class SavingsAccount extends BankAccount{
-    private double interestRate = 0.04;
-    private int MIN_BALANCE = 100;
+    private final double interestRate = 0.04;
+    private static final double MIN_BALANCE = 100;
 
     public SavingsAccount(String name){
         super(name);
@@ -13,8 +13,13 @@ public class SavingsAccount extends BankAccount{
     }
 
     @Override
+    public void monthEnd(){
+        addInterest();      
+    }
+
+    @Override
     public void withdraw(double amount){
-        if ( (getBalance() - amount) < MIN_BALANCE && amount < getBalance()) {
+        if ( (getBalance() - amount) < MIN_BALANCE && amount <= getBalance()) {
             System.out.println("Cannot withdraw " + amount + " because your balance is " + getBalance() + " and you have to keep a minimum balance of " + MIN_BALANCE);
         } else {
             super.withdraw(amount);
