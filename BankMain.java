@@ -1,9 +1,18 @@
-public class BankMain{
+public class BankMain {
     public static void main(String[] args) {
         BankAccount Aryan = new BankAccount("Aryan");
         BankAccount Arya = new BankAccount("Arya");
         SavingsAccount Ram = new SavingsAccount("Ram");
+        BankAccount[] accounts = { new BankAccount("A"), new SavingsAccount("B") };
 
+        for (BankAccount a : accounts) {
+            a.deposit(500);
+            a.withdraw(450);
+            if (a instanceof SavingsAccount b) {
+                b.addInterest();
+            }
+            System.out.println("Balance : " + a.getBalance() + " in account " + a.getHolderName());
+        }
         Ram.deposit(1000);
         Ram.addInterest();
         Ram.getBalance();
