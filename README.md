@@ -11,7 +11,7 @@ java Main
 
 ## Bank Account
 
-This program withdraws and deposit amount into bank account of the user using encapsulation and making sure of handling all exceptions including negative number withdraw and depsoit and insufficient balance. Has a 4% interest rate at every depsoite using the SavingsAccount.
+This program withdraws and deposit amount into bank account of the user using encapsulation and making sure of handling all exceptions including negative number withdraw and depsoit and insufficient balance. Has a 4% interest rate at every depsoite using the SavingsAccount. Also includes a override for withdrawl of money.
 
 #How to run
 
