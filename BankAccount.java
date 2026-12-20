@@ -1,20 +1,28 @@
-public class BankAccount {
-    private String name ;
+public abstract class BankAccount implements Summarizable {
+    private String name;
     private double balance = 0;
 
-    public BankAccount(String name){
+    public BankAccount(String name) {
         this.name = name;
     }
 
-    public double getBalance() { return balance; }
-    public String getHolderName() { return name; }
+    public double getBalance() {
+        return balance;
+    }
 
-    public void monthEnd(){
-        // Regular accounts do nothing on month end
+    public String getHolderName() {
+        return name;
+    }
+
+    public abstract void monthEnd();
+
+    @Override
+    public String summary() {
+        return "Account Holder: " + name + " Balance: " + getBalance();
     }
 
     public void deposit(double amount) {
-        if ( amount <= 0 ){
+        if (amount <= 0) {
             System.out.println("Cannot deposit " + amount + ": the amount must be positive.");
         } else {
             System.out.println("Amount " + amount + " deposited successfully!");
@@ -22,20 +30,18 @@ public class BankAccount {
         }
     }
 
-    protected void credit(double amount){
+    protected void credit(double amount) {
         balance += amount;
     }
 
     public void withdraw(double amount) {
-        if ( amount <= 0 ){
+        if (amount <= 0) {
             System.out.println("Cannot withdraw " + amount + ": the amount should be positive.");
-        }
-        else if (amount > balance) {
+        } else if (amount > balance) {
             System.out.println("Insufficient Balance you have " + balance + " but tried to withdraw " + amount);
-        }
-        else {
+        } else {
             System.out.println("Amount " + amount + " withdrawn successfully!");
             balance -= amount;
-        }        
+        }
     }
 }

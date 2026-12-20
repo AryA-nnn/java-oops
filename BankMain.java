@@ -1,10 +1,10 @@
 public class BankMain {
     public static void main(String[] args) {
-        BankAccount Aryan = new BankAccount("Aryan");
-        BankAccount Arya = new BankAccount("Arya");
+        BankAccount Aryan = new CurrentAccount("Aryan");
+        BankAccount Arya = new CurrentAccount("Arya");
         SavingsAccount Ram = new SavingsAccount("Ram");
         SavingsAccount Bheem = new SavingsAccount("Bheem");
-        BankAccount[] accounts = { new BankAccount("A"), new SavingsAccount("B") };
+        BankAccount[] accounts = { new CurrentAccount("A"), new SavingsAccount("B") };
 
         for (BankAccount a : accounts) {
             a.deposit(500);
@@ -17,7 +17,7 @@ public class BankMain {
         System.out.println("Balance: " + Ram.getBalance());
         Bheem.deposit(140);
         Bheem.withdraw(140);
-        Aryan.credit(100000);
+        // Aryan.credit(100000);
         Ram.withdraw(500);
         Ram.withdraw(450);
         Ram.withdraw(400);

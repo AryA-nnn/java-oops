@@ -1,19 +1,38 @@
-public class Book {
+public class Book implements Summarizable {
     private String title;
     private String author;
     private boolean available = true;
 
-    public Book(String title, String author){
+    public Book(String title, String author) {
         this.title = title;
         this.author = author;
     }
 
-    public String getTitle() { return title; }
-    public String getAuthor() { return author; }
-    public boolean isAvailable() { return available; }
+    public String getTitle() {
+        return title;
+    }
 
-    public void borrow(){
-        if (available){
+    public String getAuthor() {
+        return author;
+    }
+
+    public boolean isAvailable() {
+        return available;
+    }
+
+    @Override
+    public String summary() {
+        String status;
+        if (available) {
+            status = "available";
+        } else {
+            status ="unavailable";
+        }
+        return "The Book " + title + " of " + author + " is " + status;
+    }
+
+    public void borrow() {
+        if (available) {
             available = false;
             System.out.println("Thank You for borrowing " + title);
         } else {
@@ -21,8 +40,8 @@ public class Book {
         }
     }
 
-    public void giveBack(){
-        if (!available){
+    public void giveBack() {
+        if (!available) {
             available = true;
             System.out.println("Thank You for returning " + title);
         } else {
@@ -30,13 +49,7 @@ public class Book {
         }
     }
 
-    public void describe(){
-        if(available){
-            System.out.println("The Book " + title + " of " + author + " is available." );
-        } else {
-           System.out.println("The Book " + title + " of " + author + " is unavailable." ); 
-        }
+    public void describe() {
+       System.out.println(summary());
     }
 }
-
-
